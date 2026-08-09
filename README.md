@@ -25,33 +25,36 @@ emitted.
 
 ## Upstream contributions
 
+All of these are complete and validated end to end; they are waiting on maintainer
+review rather than on further work from my side.
+
 ### Library ports
 
 | PR | Repo | What it does | Status |
 |----|------|--------------|--------|
-| [#12](https://github.com/unikraft/lib-sqlite/pull/12) | unikraft/lib-sqlite | SQLite `3.40.1` -> `3.53.1` | open |
-| [#12](https://github.com/unikraft/lib-lua/pull/12) | unikraft/lib-lua | Lua `5.4.4` -> `5.4.8` | open |
-| [#22](https://github.com/unikraft/lib-nginx/pull/22) | unikraft/lib-nginx | Nginx `1.15.6` -> `1.30.0` | open |
-| [#23](https://github.com/unikraft/lib-nginx/pull/23) | unikraft/lib-nginx | Complete the STREAM module, which had never linked | open |
-| [#17](https://github.com/unikraft/lib-redis/pull/17) | unikraft/lib-redis | Redis `7.0.11` -> `8.0.2` | open |
-| [#25](https://github.com/unikraft/lib-python3/pull/25) | unikraft/lib-python3 | CPython `3.10.11` -> `3.13.14` | open |
-| [#10](https://github.com/unikraft/lib-libgo/pull/10) | unikraft/lib-libgo | libgo, GCC `12.1.0` -> `14.4.0` | open |
+| [#12](https://github.com/unikraft/lib-sqlite/pull/12) | unikraft/lib-sqlite | SQLite `3.40.1` -> `3.53.1` | awaiting review |
+| [#12](https://github.com/unikraft/lib-lua/pull/12) | unikraft/lib-lua | Lua `5.4.4` -> `5.4.8` | awaiting review |
+| [#22](https://github.com/unikraft/lib-nginx/pull/22) | unikraft/lib-nginx | Nginx `1.15.6` -> `1.30.0` | awaiting review |
+| [#23](https://github.com/unikraft/lib-nginx/pull/23) | unikraft/lib-nginx | Complete the STREAM module, which had never linked | awaiting review |
+| [#17](https://github.com/unikraft/lib-redis/pull/17) | unikraft/lib-redis | Redis `7.0.11` -> `8.0.2` | awaiting review |
+| [#25](https://github.com/unikraft/lib-python3/pull/25) | unikraft/lib-python3 | CPython `3.10.11` -> `3.13.14` | awaiting review |
+| [#10](https://github.com/unikraft/lib-libgo/pull/10) | unikraft/lib-libgo | libgo, GCC `12.1.0` -> `14.4.0` | awaiting review |
 
 ### Core and infrastructure
 
 | PR | Repo | What it does | Status |
 |----|------|--------------|--------|
-| [#1832](https://github.com/unikraft/unikraft/pull/1832) | unikraft/unikraft | `extern "C"` guard in `ectx.h` for C++ compatibility | open |
-| [#1877](https://github.com/unikraft/unikraft/pull/1877) | unikraft/unikraft | Handle `_SC_CLK_TCK` in `sysconf()` | open |
-| [#106](https://github.com/unikraft/catalog-core/pull/106) | unikraft/catalog-core | Enable `LIBPOSIX_TTY_STDOUT_SERIAL` in the SQLite defconfig | open |
+| [#1832](https://github.com/unikraft/unikraft/pull/1832) | unikraft/unikraft | `extern "C"` guard in `ectx.h` for C++ compatibility | awaiting review |
+| [#1877](https://github.com/unikraft/unikraft/pull/1877) | unikraft/unikraft | Handle `_SC_CLK_TCK` in `sysconf()` | awaiting review |
+| [#106](https://github.com/unikraft/catalog-core/pull/106) | unikraft/catalog-core | Enable `LIBPOSIX_TTY_STDOUT_SERIAL` in the SQLite defconfig | awaiting review |
 
 ### Write-ups
 
 | PR | Repo | What it does | Status |
 |----|------|--------------|--------|
 | [#564](https://github.com/unikraft/docs/pull/564) | unikraft/docs | Blog post 1: SQLite, Lua, Redis | merged |
-| [#570](https://github.com/unikraft/docs/pull/570) | unikraft/docs | Blog post 2: Nginx, STREAM, Python3 | open |
-| [#576](https://github.com/unikraft/docs/pull/576) | unikraft/docs | Blog post 3: Python3, Redis rework, libgo | open |
+| [#570](https://github.com/unikraft/docs/pull/570) | unikraft/docs | Blog post 2: Nginx, STREAM, Python3 | awaiting review |
+| [#576](https://github.com/unikraft/docs/pull/576) | unikraft/docs | Blog post 3: Python3, Redis rework, libgo | awaiting review |
 
 ## Ports
 
