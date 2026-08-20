@@ -4,6 +4,9 @@ Work log for my Google Summer of Code 2026 project with [Unikraft](https://unikr
 a 350 hour project focused on bringing the platform's application library ports up to
 current upstream releases.
 
+In total: 12 pull requests, 6 library ports updated, 2 core fixes, 1 module that had never
+linked completed, 3 write-ups.
+
 ## Context
 
 Unikraft builds unikernels: the application and only the kernel parts it actually needs get
@@ -27,6 +30,8 @@ emitted.
 
 All of these are complete and validated end to end; they are waiting on maintainer
 review rather than on further work from my side.
+
+Status as of 24 August 2026.
 
 ### Library ports
 
@@ -88,8 +93,16 @@ The STREAM module is covered separately below.
 
 Status: working, validated with `redis-cli` (`PING`, `SET`, `GET`, `INFO`).
 
-Redis 8 introduces `fast_float`, a C++ implementation of `strtod`. See the notes below for
-why the port provides its own C implementation instead of pulling in a C++ toolchain.
+Worth flagging separately from the technical work: this is also a licence change. Redis
+`7.0.11` is BSD-3-Clause. Redis moved to a dual SSPL/RSALv2 licence in `7.4`, and `8.0`
+returned to open source under AGPLv3. The port fetches sources from upstream rather than
+vendoring them, so this does not change what the repository itself distributes, but it is
+a decision the maintainers should be aware of rather than something to discover after a
+merge.
+
+On the technical side, Redis 8 introduces `fast_float`, a C++ implementation of `strtod`.
+See the notes below for why the port provides its own C implementation instead of pulling in
+a C++ toolchain.
 
 ### CPython `3.10.11` -> `3.13.14`
 
@@ -280,3 +293,35 @@ A few things that are not in any README and cost time to rediscover:
 
 Per-PR commands, including the ones for Redis, Python3 and libgo, are in the testing document
 shared with my mentors.
+
+## Future work
+
+Things I ran into but did not fix, either because they were outside the scope of the project
+or because I found them too late:
+
+- **Lua scripts from the initrd fail on core `0.21`.** The library itself works; loading a
+  script from the initrd does not. The cause is in the core rather than in the port, and I
+  did not track it down.
+- **The Python defconfig and the Docker rootfs disagree on `PYTHONHOME`.** The defconfig sets
+  `/lib/python3.13`, the rootfs installs the standard library under
+  `/usr/local/lib/python3.13`. Right now you have to override it on the command line. One of
+  the two should change so that the documented invocation works as written.
+- **Generated files should be generated, not committed.** Both the Python and libgo ports
+  carry files that a normal upstream build produces, and both had gone stale by several
+  releases. The Nginx and Redis ports already use `UK_PREPARE` rules to generate what they
+  need at build time. Doing the same for `_sysconfigdata.py` and for the libgo `mksysinfo`
+  output would stop this class of bug from coming back on the next upgrade. For libgo this is
+  awkward, since it means building GCC on the host, so it may need a different approach.
+- **The libgo port needs a documented host GCC requirement.** Building it now requires a host
+  compiler at least as new as the bundled sources. That constraint is not written down
+  anywhere, and hitting it produces an error that does not suggest the cause.
+- **Nothing tests these ports automatically.** Every port here was validated by hand. A
+  minimal smoke test per port, of the kind the build commands above already describe, would
+  catch a stale port long before someone tries to upgrade it.
+
+## Acknowledgements
+
+Thanks to my mentors, [NUME MENTOR 1] and [NUME MENTOR 2], for the reviews and for pointing
+me in the right direction when I was stuck, and to the Unikraft community on Discord, where
+questions actually get answered. A lot of what is written above I only understood because
+someone took the time to explain it.
