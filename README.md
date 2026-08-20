@@ -321,7 +321,7 @@ or because I found them too late:
 
 ## Acknowledgements
 
-Thanks to my mentors, [NUME MENTOR 1] and [NUME MENTOR 2], for the reviews and for pointing
+Thanks to my mentors, Sriprad Potukuchi, Stefan Jumarea and Razvan Deaconescu, for the reviews and for pointing
 me in the right direction when I was stuck, and to the Unikraft community on Discord, where
 questions actually get answered. A lot of what is written above I only understood because
 someone took the time to explain it.
